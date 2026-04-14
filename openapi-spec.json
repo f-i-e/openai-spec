@@ -1,0 +1,3299 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/v1": {
+      "get": {
+        "operationId": "AppController_getHealth_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Health check",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "operationId": "MetricsController_getMetrics_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Metrics"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully"
+          },
+          "409": {
+            "description": "Email already exists"
+          }
+        },
+        "summary": "Register a new user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        },
+        "summary": "Log in with email and password",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tokens refreshed successfully"
+          },
+          "401": {
+            "description": "Invalid refresh token"
+          }
+        },
+        "summary": "Refresh access token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Logged out successfully"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Log out the current user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Current user profile"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get current authenticated user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/verify": {
+      "post": {
+        "operationId": "AuthController_verifyEmail_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email verified successfully"
+          },
+          "400": {
+            "description": "Invalid or expired token"
+          }
+        },
+        "summary": "Verify email address",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/password/reset/request": {
+      "post": {
+        "operationId": "AuthController_requestPasswordReset_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reset instructions sent"
+          }
+        },
+        "summary": "Request password reset",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/password/reset/confirm": {
+      "post": {
+        "operationId": "AuthController_confirmPasswordReset_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetConfirmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password reset successfully"
+          },
+          "400": {
+            "description": "Invalid or expired token"
+          }
+        },
+        "summary": "Confirm password reset",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/social/{provider}": {
+      "post": {
+        "operationId": "AuthController_socialLogin_v1",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialLoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful"
+          },
+          "401": {
+            "description": "Invalid token"
+          }
+        },
+        "summary": "Social login (OAuth2)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/force-logout": {
+      "post": {
+        "operationId": "AdminAuthController_forceLogout_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForceLogoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User logged out"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Force logout a user (admin only)",
+        "tags": [
+          "Admin Auth"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/sessions": {
+      "get": {
+        "operationId": "AdminAuthController_getActiveSessions_v1",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sessions retrieved"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get active sessions (admin only)",
+        "tags": [
+          "Admin Auth"
+        ]
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "operationId": "UserController_findAll_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of users"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get all users (paginated)",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "operationId": "UserController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User found"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get user by ID",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UserController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User updated"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update user",
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "User deleted"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Soft delete user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/profile": {
+      "post": {
+        "operationId": "UserController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "avatar": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "bio": {
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "number"
+                  },
+                  "notificationPreferences": {
+                    "type": "string"
+                  },
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "preferredLanguage": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User profile created"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "409": {
+            "description": "User profile already exists"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create profile for the authenticated user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/profile/me": {
+      "get": {
+        "operationId": "UserController_get_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User profile returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUserProfileDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "User profile not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get profile for the authenticated user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/profile/update": {
+      "patch": {
+        "operationId": "UserController_updateUserProfile_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "avatar": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "bio": {
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "number"
+                  },
+                  "notificationPreferences": {
+                    "type": "string"
+                  },
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "preferredLanguage": {
+                    "type": "string"
+                  },
+                  "avatarUrl": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User profile updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUserProfileDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "User profile not found"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update profile for the authenticated user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/profile/search": {
+      "get": {
+        "operationId": "UserController_searchUserProfile_v1",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "description": "Search term (name or email)",
+            "schema": {
+              "example": "alice",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number (optional)",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Page size (optional)",
+            "schema": {
+              "example": 10,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching user profiles"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Search user profiles by name, email or bio",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles": {
+      "post": {
+        "operationId": "UserController_createLearnerProfile_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLearnerProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Learner profile created."
+          },
+          "409": {
+            "description": "User already has a profile."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new learner profile for current user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/me": {
+      "get": {
+        "operationId": "UserController_getMyProfile_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Learner profile found."
+          },
+          "404": {
+            "description": "Learner profile not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get current user's learner profile",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/{id}": {
+      "get": {
+        "operationId": "UserController_findById_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Learner profile found."
+          },
+          "404": {
+            "description": "Learner profile not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get learner profile by ID",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UserController_updateLearnerProfile_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLearnerProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Learner profile updated."
+          },
+          "404": {
+            "description": "Learner profile not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update learner profile",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/{id}/curricula": {
+      "post": {
+        "operationId": "UserController_enrollCurriculum_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollCurriculumDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Enrolled successfully."
+          },
+          "404": {
+            "description": "Profile or curriculum not found."
+          },
+          "409": {
+            "description": "Already enrolled."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Enroll learner profile in a curriculum",
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "UserController_getEnrolledCurricula_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of enrolled curricula."
+          },
+          "404": {
+            "description": "Learner profile not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get enrolled curricula for a learner profile",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/{id}/curricula/{curriculumId}": {
+      "delete": {
+        "operationId": "UserController_unenrollCurriculum_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "curriculumId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully unenrolled."
+          },
+          "404": {
+            "description": "Profile or curriculum enrollment not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Unenroll from a curriculum",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/countries/list": {
+      "get": {
+        "operationId": "UserController_getCountries_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of countries."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get all countries",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/countries/{countryId}/states": {
+      "get": {
+        "operationId": "UserController_getStatesByCountry_v1",
+        "parameters": [
+          {
+            "name": "countryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of states."
+          },
+          "404": {
+            "description": "Country not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get all states for a country",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/learner-profiles/states/{stateId}/schools": {
+      "get": {
+        "operationId": "UserController_getSchoolsByState_v1",
+        "parameters": [
+          {
+            "name": "stateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of schools."
+          },
+          "404": {
+            "description": "State not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get all schools for a state",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/countries": {
+      "post": {
+        "operationId": "UserController_createCountry_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCountryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Country created."
+          },
+          "409": {
+            "description": "Country code already exists."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new country",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/countries/{countryId}": {
+      "patch": {
+        "operationId": "UserController_updateCountry_v1",
+        "parameters": [
+          {
+            "name": "countryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCountryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Country updated."
+          },
+          "404": {
+            "description": "Country not found."
+          },
+          "409": {
+            "description": "Country code already exists."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update a country",
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_deleteCountry_v1",
+        "parameters": [
+          {
+            "name": "countryId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Country deleted."
+          },
+          "404": {
+            "description": "Country not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Delete a country",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/states": {
+      "post": {
+        "operationId": "UserController_createState_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "State created."
+          },
+          "400": {
+            "description": "Country not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new state",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/states/{stateId}": {
+      "patch": {
+        "operationId": "UserController_updateState_v1",
+        "parameters": [
+          {
+            "name": "stateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "State updated."
+          },
+          "400": {
+            "description": "Country not found."
+          },
+          "404": {
+            "description": "State not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update a state",
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_deleteState_v1",
+        "parameters": [
+          {
+            "name": "stateId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "State deleted."
+          },
+          "404": {
+            "description": "State not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Delete a state",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/schools": {
+      "post": {
+        "operationId": "UserController_createSchool_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSchoolDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "School created."
+          },
+          "400": {
+            "description": "Country or state not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new school",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/schools/{schoolId}": {
+      "patch": {
+        "operationId": "UserController_updateSchool_v1",
+        "parameters": [
+          {
+            "name": "schoolId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSchoolDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "School updated."
+          },
+          "400": {
+            "description": "Country or state not found."
+          },
+          "404": {
+            "description": "School not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update a school",
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UserController_deleteSchool_v1",
+        "parameters": [
+          {
+            "name": "schoolId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "School deleted."
+          },
+          "404": {
+            "description": "School not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Delete a school",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/roles": {
+      "post": {
+        "operationId": "RoleController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Role created successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new role",
+        "tags": [
+          "Roles"
+        ]
+      },
+      "get": {
+        "operationId": "RoleController_findAll_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of roles."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "List all roles",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/roles/{id}": {
+      "get": {
+        "operationId": "RoleController_findById_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role found."
+          },
+          "404": {
+            "description": "Role not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get a role by ID",
+        "tags": [
+          "Roles"
+        ]
+      },
+      "patch": {
+        "operationId": "RoleController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role updated successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update a role",
+        "tags": [
+          "Roles"
+        ]
+      },
+      "delete": {
+        "operationId": "RoleController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role deleted successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Soft delete a role",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/roles/assign": {
+      "post": {
+        "operationId": "RoleController_assignRole_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Role assigned successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Assign a role to a user",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/roles/revoke": {
+      "post": {
+        "operationId": "RoleController_revokeRole_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role revoked successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Revoke a role from a user",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/roles/user/{userId}/permissions": {
+      "get": {
+        "operationId": "RoleController_getUserPermissions_v1",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of user permissions."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get a user's permissions",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/lessons": {
+      "post": {
+        "operationId": "LessonController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLessonDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Lesson created successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new lesson",
+        "tags": [
+          "Lessons"
+        ]
+      },
+      "get": {
+        "operationId": "LessonController_findAll_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of lessons."
+          }
+        },
+        "summary": "List all lessons (paginated)",
+        "tags": [
+          "Lessons"
+        ]
+      }
+    },
+    "/api/v1/lessons/{slug}": {
+      "get": {
+        "operationId": "LessonController_findBySlug_v1",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lesson found."
+          },
+          "404": {
+            "description": "Lesson not found."
+          }
+        },
+        "summary": "Get lesson by slug",
+        "tags": [
+          "Lessons"
+        ]
+      }
+    },
+    "/api/v1/lessons/{id}": {
+      "patch": {
+        "operationId": "LessonController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLessonDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lesson updated successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update a lesson",
+        "tags": [
+          "Lessons"
+        ]
+      },
+      "delete": {
+        "operationId": "LessonController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lesson deleted successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Soft delete a lesson",
+        "tags": [
+          "Lessons"
+        ]
+      }
+    },
+    "/api/v1/assessments": {
+      "post": {
+        "operationId": "AssessmentController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAssessmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Assessment created successfully."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Create a new assessment",
+        "tags": [
+          "Assessments"
+        ]
+      },
+      "get": {
+        "operationId": "AssessmentController_findAll_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of assessments."
+          }
+        },
+        "summary": "List all assessments",
+        "tags": [
+          "Assessments"
+        ]
+      }
+    },
+    "/api/v1/assessments/{id}": {
+      "get": {
+        "operationId": "AssessmentController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assessment found."
+          }
+        },
+        "summary": "Get assessment by ID",
+        "tags": [
+          "Assessments"
+        ]
+      }
+    },
+    "/api/v1/assessments/{id}/submit": {
+      "post": {
+        "operationId": "AssessmentController_submit_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAssessmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Assessment submitted and scored."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Submit answers for an assessment",
+        "tags": [
+          "Assessments"
+        ]
+      }
+    },
+    "/api/v1/progress": {
+      "get": {
+        "operationId": "ProgressController_getUserProgress_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User progress list."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get current user progress across all lessons",
+        "tags": [
+          "Progress"
+        ]
+      }
+    },
+    "/api/v1/progress/lesson/{lessonId}": {
+      "get": {
+        "operationId": "ProgressController_getLessonProgress_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lesson progress."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get progress for a specific lesson",
+        "tags": [
+          "Progress"
+        ]
+      },
+      "patch": {
+        "operationId": "ProgressController_updateProgress_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress updated."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Update lesson progress percentage",
+        "tags": [
+          "Progress"
+        ]
+      }
+    },
+    "/api/v1/progress/lesson/{lessonId}/start": {
+      "post": {
+        "operationId": "ProgressController_startLesson_v1",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Progress tracking started."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Start tracking progress for a lesson",
+        "tags": [
+          "Progress"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "NotificationController_getUserNotifications_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "isRead",
+            "required": false,
+            "in": "query",
+            "description": "Filter by read status",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of notifications."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get current user notifications",
+        "tags": [
+          "v1 — Notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "post": {
+        "operationId": "NotificationController_markAsRead_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification marked as read."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Mark a notification as read",
+        "tags": [
+          "v1 — Notifications"
+        ]
+      },
+      "patch": {
+        "operationId": "NotificationController_markAsReadPatch_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification marked as read."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Mark a notification as read (legacy PATCH)",
+        "tags": [
+          "v1 — Notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{id}": {
+      "delete": {
+        "operationId": "NotificationController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification removed."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Soft-delete a notification",
+        "tags": [
+          "v1 — Notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "patch": {
+        "operationId": "NotificationController_markAllAsRead_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All notifications marked as read."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Mark all notifications as read",
+        "tags": [
+          "v1 — Notifications"
+        ]
+      }
+    },
+    "/api/v1/admin/notifications/broadcast": {
+      "post": {
+        "operationId": "AdminNotificationController_broadcast_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BroadcastNotificationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Job accepted; processing happens in the notification worker."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Enqueue a broadcast notification (async; no synchronous fan-out)",
+        "tags": [
+          "v1 — Admin — Notifications"
+        ]
+      }
+    },
+    "/api/v1/admin/notifications/stats": {
+      "get": {
+        "operationId": "AdminNotificationController_stats_v1",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 start of range (inclusive) for notification.createdAt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 end of range (inclusive) for notification.createdAt",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregated stats."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "In-app notification aggregates (by type, read state, date range)",
+        "tags": [
+          "v1 — Admin — Notifications"
+        ]
+      }
+    },
+    "/api/v1/analytics/overview": {
+      "get": {
+        "operationId": "AnalyticsController_getOverview_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Analytics overview."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get platform-wide analytics overview",
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/analytics/user/{userId}": {
+      "get": {
+        "operationId": "AnalyticsController_getUserAnalytics_v1",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User analytics."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get analytics for a specific user",
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
+    "/api/v1/ai/feedback": {
+      "post": {
+        "operationId": "AiController_generateFeedback_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateFeedbackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "AI feedback generated."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Generate AI feedback for an assessment submission",
+        "tags": [
+          "AI"
+        ]
+      }
+    },
+    "/api/v1/curriculum/upload": {
+      "post": {
+        "operationId": "CurriculumController_upload_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Curriculum upload payload",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadCurriculumDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Curriculum accepted for processing."
+          },
+          "400": {
+            "description": "Invalid upload payload."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Upload a curriculum file for processing",
+        "tags": [
+          "Curricula"
+        ]
+      }
+    },
+    "/api/v1/curriculum/{id}/publish": {
+      "patch": {
+        "operationId": "CurriculumController_publish_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Curriculum published."
+          },
+          "404": {
+            "description": "Curriculum not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Publish a curriculum",
+        "tags": [
+          "Curricula"
+        ]
+      }
+    },
+    "/api/v1/curriculum/{id}": {
+      "delete": {
+        "operationId": "CurriculumController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Curriculum deleted successfully."
+          },
+          "404": {
+            "description": "Curriculum not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Delete a curriculum",
+        "tags": [
+          "Curricula"
+        ]
+      },
+      "get": {
+        "operationId": "CurriculumController_findOneWithTopicTree_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Curriculum with topic tree retrieved."
+          },
+          "404": {
+            "description": "Curriculum not found."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Get a single curriculum with its topic tree",
+        "tags": [
+          "Curricula"
+        ]
+      }
+    },
+    "/api/v1/curriculum": {
+      "get": {
+        "operationId": "CurriculumController_findAll_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "The page number to retrieve (minimum 1).",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page (min 1, max 100).",
+            "schema": {
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Field to sort by (e.g. createdAt, title).",
+            "schema": {
+              "example": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order: 'asc' or 'desc'.",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of curricula retrieved."
+          },
+          "400": {
+            "description": "Invalid query parameters."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "List curricula",
+        "tags": [
+          "Curricula"
+        ]
+      }
+    },
+    "/api/v1/curriculum/search": {
+      "get": {
+        "operationId": "CurriculumController_searchTopics_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "The page number to retrieve (minimum 1).",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page (min 1, max 100).",
+            "schema": {
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Field to sort by (e.g. createdAt, title).",
+            "schema": {
+              "example": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order: 'asc' or 'desc'.",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Search query string (min length 2). Optional; provide one or more search parameters.",
+            "schema": {
+              "example": "basic addition",
+              "type": "string"
+            }
+          },
+          {
+            "name": "curriculumTag",
+            "required": false,
+            "in": "query",
+            "description": "Optional curriculum tag to filter results.",
+            "schema": {
+              "example": "primary-english",
+              "type": "string"
+            }
+          },
+          {
+            "name": "gradeLevel",
+            "required": false,
+            "in": "query",
+            "description": "Optional grade level to filter results.",
+            "schema": {
+              "example": "Grade 3",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results returned."
+          },
+          "400": {
+            "description": "Invalid search query."
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "summary": "Search curricula",
+        "tags": [
+          "Curricula"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "FIE Core Backend API",
+    "description": "Schola AI Core Backend API Documentation\n\n## Realtime (Socket.IO)\n\nTransport: **Socket.IO** (not a raw WebSocket URL). Engine path: **`/api/v1/ws`** (same host/port as HTTP).\n\n**Connect (example):** `io(baseUrl, { path: '/api/v1/ws', auth: { token: '<JWT access token>' } })`\n\nAlternative ways to send the JWT: query `?token=`, or handshake header `Authorization: Bearer <token>`.\n\n**Auth:** Access token is verified on connection; unauthenticated sockets are disconnected immediately.\n\n**Rooms:** After a successful connection, the server joins the socket to room `user:{userId}` where `userId` is the JWT `sub`. Client-supplied user ids in messages are **ignored** for subscription.\n\n**Client → server events:** `subscribe` (re-join own room), `unsubscribe` (leave own room). Optional ack payload: `{ ok: boolean }`.\n\n**Server → client:** e.g. `notification` with notification payload (see `NotificationGateway.sendToUser`).",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Realtime (Socket.IO)",
+      "description": "See top-level description. Path: /api/v1/ws"
+    },
+    {
+      "name": "v1 — Notifications",
+      "description": "User notification feed under /api/v1/notifications"
+    },
+    {
+      "name": "v1 — Admin — Notifications",
+      "description": "Broadcast and stats under /api/v1/admin/notifications"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "JWT": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "Authorization",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "P@ssw0rd!",
+            "minLength": 8,
+            "maxLength": 64
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Doe",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "STUDENT",
+              "AUTHOR",
+              "TUTOR"
+            ],
+            "example": "STUDENT"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "firstName",
+          "lastName",
+          "role"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "P@ssw0rd!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "refreshToken"
+        ]
+      },
+      "VerifyEmailOtpDto": {
+        "type": "object",
+        "properties": {
+          "otp_code": {
+            "type": "number",
+            "example": 555888
+          }
+        },
+        "required": [
+          "otp_code"
+        ]
+      },
+      "PasswordResetRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "PasswordResetConfirmDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "newPassword": {
+            "type": "string",
+            "example": "NewP@ssw0rd!",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "token",
+          "newPassword"
+        ]
+      },
+      "SocialLoginDto": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "example": "google",
+            "enum": [
+              "google",
+              "github",
+              "microsoft"
+            ]
+          },
+          "idToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        },
+        "required": [
+          "provider",
+          "idToken"
+        ]
+      },
+      "ForceLogoutDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Doe"
+          },
+          "avatar": {
+            "type": "string",
+            "example": "https://example.com/avatar.png"
+          }
+        }
+      },
+      "CreateUserProfileDto": {
+        "type": "object",
+        "properties": {
+          "bio": {
+            "type": "string",
+            "description": "User bio or about me section",
+            "example": "Software engineer passionate about building scalable systems"
+          },
+          "age": {
+            "type": "number",
+            "description": "User age in years",
+            "example": 25,
+            "minimum": 1,
+            "maximum": 120
+          },
+          "notificationPreferences": {
+            "type": "object",
+            "description": "User notification preferences across different channels",
+            "example": {
+              "email": true,
+              "push": false,
+              "inApp": true
+            }
+          },
+          "timezone": {
+            "type": "string",
+            "description": "User timezone in IANA format",
+            "example": "Africa/Douala"
+          },
+          "preferredLanguage": {
+            "type": "string",
+            "description": "Preferred language code (ISO 639-1)",
+            "example": "en"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "URL or S3 key for the user avatar (if provided via file upload this will be populated)",
+            "example": "avatars/user-1234-1616161616.png"
+          }
+        },
+        "required": [
+          "age"
+        ]
+      },
+      "CreateLearnerProfileDto": {
+        "type": "object",
+        "properties": {
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          },
+          "stateId": {
+            "type": "string",
+            "description": "State ID (optional)"
+          },
+          "schoolId": {
+            "type": "string",
+            "description": "School ID (optional)"
+          },
+          "yearOfStudy": {
+            "type": "string",
+            "description": "Year of study (e.g., Form 1-5, Grade 9-12)"
+          },
+          "level": {
+            "type": "string",
+            "description": "Student level (e.g., Beginner, Intermediate, Advanced)"
+          },
+          "type": {
+            "type": "string",
+            "description": "Learner profile type (EXAM_PREPARATION or GENERAL_LEARNING)",
+            "default": "EXAM_PREPARATION",
+            "enum": [
+              "EXAM_PREPARATION",
+              "GENERAL_LEARNING"
+            ]
+          }
+        },
+        "required": [
+          "countryId",
+          "yearOfStudy",
+          "level"
+        ]
+      },
+      "UpdateLearnerProfileDto": {
+        "type": "object",
+        "properties": {
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          },
+          "stateId": {
+            "type": "string",
+            "description": "State ID (optional)"
+          },
+          "schoolId": {
+            "type": "string",
+            "description": "School ID (optional)"
+          },
+          "yearOfStudy": {
+            "type": "string",
+            "description": "Year of study (e.g., Form 1-5, Grade 9-12)"
+          },
+          "level": {
+            "type": "string",
+            "description": "Student level (e.g., Beginner, Intermediate, Advanced)"
+          },
+          "type": {
+            "type": "string",
+            "description": "Learner profile type (EXAM_PREPARATION or GENERAL_LEARNING)",
+            "default": "EXAM_PREPARATION",
+            "enum": [
+              "EXAM_PREPARATION",
+              "GENERAL_LEARNING"
+            ]
+          }
+        }
+      },
+      "EnrollCurriculumDto": {
+        "type": "object",
+        "properties": {
+          "curriculumId": {
+            "type": "string",
+            "description": "Curriculum ID to enroll in"
+          }
+        },
+        "required": [
+          "curriculumId"
+        ]
+      },
+      "CreateCountryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Country name",
+            "example": "United States"
+          },
+          "code": {
+            "type": "string",
+            "description": "Country ISO 3166-1 alpha-2 code (uppercase)",
+            "example": "US",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ]
+      },
+      "UpdateCountryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Country name",
+            "example": "United States"
+          },
+          "code": {
+            "type": "string",
+            "description": "Country ISO 3166-1 alpha-2 code (uppercase)",
+            "example": "US",
+            "maxLength": 10
+          }
+        }
+      },
+      "CreateStateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "State name",
+            "example": "California"
+          },
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          }
+        },
+        "required": [
+          "name",
+          "countryId"
+        ]
+      },
+      "UpdateStateDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "State name",
+            "example": "California"
+          },
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          }
+        }
+      },
+      "CreateSchoolDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "School name",
+            "example": "Lincoln High School"
+          },
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          },
+          "stateId": {
+            "type": "string",
+            "description": "State ID (optional)"
+          }
+        },
+        "required": [
+          "name",
+          "countryId"
+        ]
+      },
+      "UpdateSchoolDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "School name",
+            "example": "Lincoln High School"
+          },
+          "countryId": {
+            "type": "string",
+            "description": "Country ID"
+          },
+          "stateId": {
+            "type": "string",
+            "description": "State ID (optional)"
+          }
+        }
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the role"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the role"
+          }
+        }
+      },
+      "AssignRoleDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "ID of the user"
+          },
+          "roleId": {
+            "type": "string",
+            "description": "ID of the role"
+          }
+        },
+        "required": [
+          "userId",
+          "roleId"
+        ]
+      },
+      "CreateLessonDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Introduction to NestJS",
+            "description": "The title of the lesson"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn the fundamentals of NestJS framework",
+            "description": "A brief description of the lesson"
+          },
+          "content": {
+            "type": "string",
+            "example": "<p>Lesson content goes here...</p>",
+            "description": "The full content of the lesson"
+          },
+          "duration": {
+            "type": "number",
+            "example": 30,
+            "description": "Duration of the lesson in minutes"
+          },
+          "order": {
+            "type": "number",
+            "example": 1,
+            "description": "Display order of the lesson"
+          },
+          "isPublished": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether the lesson is published",
+            "default": false
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "content",
+          "duration",
+          "order"
+        ]
+      },
+      "UpdateLessonDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Introduction to NestJS",
+            "description": "The title of the lesson"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn the fundamentals of NestJS framework",
+            "description": "A brief description of the lesson"
+          },
+          "content": {
+            "type": "string",
+            "example": "<p>Lesson content goes here...</p>",
+            "description": "The full content of the lesson"
+          },
+          "duration": {
+            "type": "number",
+            "example": 30,
+            "description": "Duration of the lesson in minutes"
+          },
+          "order": {
+            "type": "number",
+            "example": 1,
+            "description": "Display order of the lesson"
+          },
+          "isPublished": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether the lesson is published",
+            "default": false
+          }
+        }
+      },
+      "CreateAssessmentDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "NestJS Basics Quiz",
+            "description": "The title of the assessment"
+          },
+          "description": {
+            "type": "string",
+            "example": "Test your knowledge of NestJS fundamentals",
+            "description": "A brief description of the assessment"
+          },
+          "lessonId": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "description": "The ID of the associated lesson"
+          },
+          "questions": {
+            "example": [
+              {
+                "question": "What is a module in NestJS?",
+                "options": [
+                  "A class",
+                  "A function",
+                  "A decorator",
+                  "A provider"
+                ],
+                "correctAnswer": 0
+              }
+            ],
+            "description": "Array of question objects",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passingScore": {
+            "type": "number",
+            "example": 70,
+            "description": "Minimum score to pass (0-100)"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "lessonId",
+          "questions",
+          "passingScore"
+        ]
+      },
+      "SubmitAssessmentDto": {
+        "type": "object",
+        "properties": {
+          "answers": {
+            "example": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "description": "Array of answer indices corresponding to each question",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "answers"
+        ]
+      },
+      "BroadcastAudienceDto": {
+        "type": "object",
+        "properties": {
+          "allUsers": {
+            "type": "boolean",
+            "description": "Send to every active user (use with care).",
+            "default": false
+          },
+          "userIds": {
+            "description": "Explicit recipient user IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roleNames": {
+            "description": "Users assigned any of these role names (e.g. STUDENT).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "BroadcastNotificationDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "channels": {
+            "type": "array",
+            "description": "Channels to target; delivery runs asynchronously in workers.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "IN_APP",
+                "EMAIL",
+                "PUSH"
+              ]
+            }
+          },
+          "audience": {
+            "$ref": "#/components/schemas/BroadcastAudienceDto"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "channels"
+        ]
+      },
+      "GenerateFeedbackDto": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000",
+            "description": "The ID of the assessment"
+          },
+          "userId": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440001",
+            "description": "The ID of the user"
+          }
+        },
+        "required": [
+          "assessmentId",
+          "userId"
+        ]
+      },
+      "UploadCurriculumDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "GCSE / A-Level, American K-12, International Baccalaureate (IB),French Baccalaureate",
+            "description": "Human-friendly title for the curriculum."
+          },
+          "curriculumTag": {
+            "type": "string",
+            "example": "GCSE, IB,K-12,BAC",
+            "description": "Unique tag used to identify the curriculum."
+          },
+          "gradeRange": {
+            "type": "string",
+            "example": "Grade 1-3",
+            "description": "Range of grades covered by the curriculum."
+          },
+          "language": {
+            "type": "string",
+            "example": "en",
+            "description": "Optional language code for the curriculum (ISO 639-1)."
+          },
+          "s3FileKey": {
+            "type": "string",
+            "format": "binary",
+            "example": "uploads/curricula/2026-03-27/basic-addition.json",
+            "description": "S3 object key for the uploaded curriculum file."
+          }
+        },
+        "required": [
+          "title",
+          "curriculumTag",
+          "gradeRange",
+          "s3FileKey"
+        ]
+      }
+    }
+  }
+}
